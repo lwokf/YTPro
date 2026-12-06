@@ -1651,7 +1651,19 @@ try{ panel.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
 
 function ytproCommentsPanel(){
 var existing = document.getElementById("ytproCommentsDiv");
-if(existing){ ytproCloseCommentsPanel(true); return; }
+if(existing){
+/*SPA 切视频后可能残留一个不可见/已滚出屏幕的旧面板；
+这时不能再当成“已打开”，否则点击按钮永远没反应。*/
+var visible = false;
+try{
+var st = window.getComputedStyle(existing);
+var r = existing.getBoundingClientRect();
+visible = st.display !== "none" && st.visibility !== "hidden" &&
+r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+}catch(e){}
+if(!visible){ ytproCloseCommentsPanel(false); }
+else{ ytproCloseCommentsPanel(true); return; }
+}
 
 if(!/youtube\.com\/(watch|shorts)/.test(window.location.href)){
 Android.showToast(ytproT("commentsOnlyWatch"));
