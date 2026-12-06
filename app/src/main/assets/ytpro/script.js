@@ -1497,7 +1497,15 @@ sty(btn);
 btn.id = "ytproCommentsBtn";
 btn.style.width = "96px";
 btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v10H7l-3 3V5z" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"/></svg><span style="margin-left:6px">${ytproT(ytproIsLiveVideo(getVideoIdFromUrl()) ? "liveChat" : "comments")}</span>`;
-btn.addEventListener("click", ytproCommentsPanel);
+/*YouTube 的页面级触摸处理会把这次点击吞掉/立刻关掉面板；
+这里阻止冒泡，确保按钮点击稳定进入我们自己的面板逻辑。*/
+btn.addEventListener("click", function(ev){
+try{ ev.stopPropagation(); ev.preventDefault(); }catch(e){}
+ytproCommentsPanel();
+});
+["pointerdown", "mousedown", "touchstart"].forEach(function(type){
+btn.addEventListener(type, function(ev){ try{ ev.stopPropagation(); }catch(e){} });
+});
 var toolbar = host.querySelector("div");
 var anchor = toolbar.children.length > 1 ? toolbar.children[1] : null;
 if(anchor){
