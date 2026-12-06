@@ -75,10 +75,8 @@ public class MainActivity extends Activity {
         web.getSettings().setMediaPlaybackRequiresUserGesture(false); 
         web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
 
-        // Debug builds: allow chrome://inspect to inspect the injected DOM; release builds are unaffected
-        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
-            WebView.setWebContentsDebuggingEnabled(true);
-        }
+        // TEMP diagnostics: enable WebView debugging in this diagnostic build
+        WebView.setWebContentsDebuggingEnabled(true);
 
         CookieManager cookieManager = CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);
